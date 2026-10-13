@@ -29,6 +29,10 @@ Soak evidence: the agg-35 pair ran on 10 cameras from 2026-10-10 18:04 to 2026-1
 - **T41 opt-ins (experimental):** `t41_msca_cfg_update=2` together with `t41_msca_stop_disable=1` latches the MSCA output geometry correctly for a channel 1 up to 768x432; larger sub-streams started mid-stream can hang the SoC, so they stay opt-in and off. See [Module Parameters](Module-Parameters).
 - **Robustness:** reload/stop cycles without an oops on all release SoCs, checked inputs, sensor module pinned while the ISP is open, QBUF buffers outside the rmem window rejected.
 
+## After RC1 (`next`, not released)
+
+`next` has moved past RC1 (agg-36 to agg-38): AWB statistics with a freshness check (T23/T31/T41), T41 ISP tuning controls and reload fixes, a crop-upscale cap for T23/T31, smaller modules and quieter kernel logs. Build and host tests only, no soak yet; device results are marked in the [Changelog](Changelog). In progress and not in `next`: the open T40 driver on the T40XP/sc830ai board (real frames, not released).
+
 ## Known issues (RC1)
 
 - T41 channel 1 (sub-stream) colour at night differs from channel 0; T41 stays experimental.
